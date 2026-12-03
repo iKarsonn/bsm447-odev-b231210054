@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react'; //useCallback ve useEffect kullanilacak
 import {
   ScrollView,
   StyleSheet,
