@@ -1,9 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react'; //useCallback ve useEffect kullanilacak
 import {
-  ActivityIndicator,
-  FlatList,
-  RefreshControl,
+  ActivityIndicator,  //Kullanilacaklar
+  FlatList,           //Kullanilacaklar
+  RefreshControl,     //Kullanilacaklar
   ScrollView,
   StyleSheet,
   Text,
@@ -67,6 +67,12 @@ const universities = [
 ];
 
 export default function App() {
+
+  const [universities, setUniversities] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [error, setError] = useState('');
+
   const [searchText, setSearchText] = useState('');
 
   const filteredUniversities = universities.filter((university) =>
