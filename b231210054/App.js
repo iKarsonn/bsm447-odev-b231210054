@@ -66,6 +66,9 @@ const universities = [
   },
 ];
 
+const UNIVERSITIES_URL = //API adresi
+  'https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json';
+
 export default function App() {
 
   const [universities, setUniversities] = useState([]);
