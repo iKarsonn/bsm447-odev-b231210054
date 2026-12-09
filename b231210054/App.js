@@ -15,60 +15,62 @@ import {
   SafeAreaView,
 } from 'react-native-safe-area-context';
 
-const universities = [
-  {
-    id: '1',
-    name: 'Baku State University',
-    domain: 'bsu.edu.az',
-    city: 'Bakü',
-  },
-  {
-    id: '2',
-    name: 'ADA University',
-    domain: 'ada.edu.az',
-    city: 'Bakü',
-  },
-  {
-    id: '3',
-    name: 'Azerbaijan Technical University',
-    domain: 'aztu.edu.az',
-    city: 'Bakü',
-  },
-  {
-    id: '4',
-    name: 'Khazar University',
-    domain: 'khazar.org',
-    city: 'Bakü',
-  },
-  {
-    id: '5',
-    name: 'Azerbaijan Medical University',
-    domain: 'amu.edu.az',
-    city: 'Bakü',
-  },
-  {
-    id: '6',
-    name: 'Azerbaijan Medical University',
-    domain: 'amu.edu.az',
-    city: 'Bakü',
-  },
-  {
-    id: '7',
-    name: 'Azerbaijan Medical University',
-    domain: 'amu.edu.az',
-    city: 'Bakü',
-  },
-  {
-    id: '8',
-    name: 'Azerbaijan Medical University',
-    domain: 'amu.edu.az',
-    city: 'Bakü',
-  },
-];
+// const universities = [
+//   {
+//     id: '1',
+//     name: 'Baku State University',
+//     domain: 'bsu.edu.az',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '2',
+//     name: 'ADA University',
+//     domain: 'ada.edu.az',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '3',
+//     name: 'Azerbaijan Technical University',
+//     domain: 'aztu.edu.az',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '4',
+//     name: 'Khazar University',
+//     domain: 'khazar.org',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '5',
+//     name: 'Azerbaijan Medical University',
+//     domain: 'amu.edu.az',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '6',
+//     name: 'Azerbaijan Medical University',
+//     domain: 'amu.edu.az',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '7',
+//     name: 'Azerbaijan Medical University',
+//     domain: 'amu.edu.az',
+//     city: 'Bakü',
+//   },
+//   {
+//     id: '8',
+//     name: 'Azerbaijan Medical University',
+//     domain: 'amu.edu.az',
+//     city: 'Bakü',
+//   },
+// ];
 
 const UNIVERSITIES_URL = //API adresi
   'https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json';
 
+
+  
 export default function App() {
 
   const [universities, setUniversities] = useState([]);
@@ -77,6 +79,41 @@ export default function App() {
   const [error, setError] = useState('');
 
   const [searchText, setSearchText] = useState('');
+
+const loadUniversities = useCallback(async (isPullToRefresh = false) => {
+    if (isPullToRefresh) {
+      setIsRefreshing(true);
+    } else {
+      setIsLoading(true);
+    }
+
+    setError('');
+
+    try {
+      const response = await fetch(UNIVERSITIES_URL);
+
+      if (!response.ok) {
+        throw new Error('Veri alınamadı.');
+      }
+
+      const data = await response.json();
+
+      const azerbaijanUniversities = data.filter(
+        (university) => university.alpha_two_code === 'AZ'
+      );
+
+      setUniversities(azerbaijanUniversities);
+    } catch (error) {
+      setError('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.');
+    } finally {
+      setIsLoading(false);
+      setIsRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+  loadUniversities();
+}, [loadUniversities]);
 
   const filteredUniversities = universities.filter((university) =>
     university.name
@@ -109,10 +146,18 @@ export default function App() {
 
           <ScrollView showsVerticalScrollIndicator={false}>
             {filteredUniversities.map((university) => (
-              <View style={styles.card} key={university.id}>
+              <View style={styles.card} key={university.name}>
                 <Text style={styles.cardTitle}>{university.name}</Text>
-                <Text style={styles.domain}>{university.domain}</Text>
-                <Text style={styles.city}>{university.city}</Text>
+
+                <Text style={styles.domain}>
+                  {university.domains?.[0] || 'Alan adı yok'}
+                </Text>
+
+                {university['state-province'] ? (
+                  <Text style={styles.city}>
+                    {university['state-province']}
+                  </Text>
+                ) : null}
               </View>
             ))}
           </ScrollView>
