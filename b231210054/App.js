@@ -15,6 +15,8 @@ import {
   SafeAreaView,
 } from 'react-native-safe-area-context';
 
+import UniversityDetailScreen from './screens/UniversityDetailScreen';
+
 // const universities = [
 //   {
 //     id: '1',
@@ -122,48 +124,51 @@ const loadUniversities = useCallback(async (isPullToRefresh = false) => {
   );
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.container} edges={['top']}>
-        <StatusBar style="light" />
 
-        {/* Arama menüsü */}
-        <View style={styles.header}>
-          <Text style={styles.title}>Azerbaycan Üniversiteleri</Text>
-          <Text style={styles.subtitle}>Üniversite Rehberi</Text>
+    <UniversityDetailScreen />
 
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Üniversite ara..."
-            placeholderTextColor="#64748B"
-            value={searchText}
-            onChangeText={setSearchText}
-          />
-        </View>
+    // <SafeAreaProvider>
+    //   <SafeAreaView style={styles.container} edges={['top']}>
+    //     <StatusBar style="light" />
 
-        {/* Üniversite kartlarının listelendiği alan */}
-        <View style={styles.listArea}>
-          <Text style={styles.listTitle}>Üniversiteler</Text>
+    //     {/* Arama menüsü */}
+    //     <View style={styles.header}>
+    //       <Text style={styles.title}>Azerbaycan Üniversiteleri</Text>
+    //       <Text style={styles.subtitle}>Üniversite Rehberi</Text>
 
-          <ScrollView showsVerticalScrollIndicator={false}>
-            {filteredUniversities.map((university) => (
-              <View style={styles.card} key={university.name}>
-                <Text style={styles.cardTitle}>{university.name}</Text>
+    //       <TextInput
+    //         style={styles.searchInput}
+    //         placeholder="Üniversite ara..."
+    //         placeholderTextColor="#64748B"
+    //         value={searchText}
+    //         onChangeText={setSearchText}
+    //       />
+    //     </View>
 
-                <Text style={styles.domain}>
-                  {university.domains?.[0] || 'Alan adı yok'}
-                </Text>
+    //     {/* Üniversite kartlarının listelendiği alan */}
+    //     <View style={styles.listArea}>
+    //       <Text style={styles.listTitle}>Üniversiteler</Text>
 
-                {university['state-province'] ? (
-                  <Text style={styles.city}>
-                    {university['state-province']}
-                  </Text>
-                ) : null}
-              </View>
-            ))}
-          </ScrollView>
-        </View>
-      </SafeAreaView>
-    </SafeAreaProvider>
+    //       <ScrollView showsVerticalScrollIndicator={false}>
+    //         {filteredUniversities.map((university) => (
+    //           <View style={styles.card} key={university.name}>
+    //             <Text style={styles.cardTitle}>{university.name}</Text>
+
+    //             <Text style={styles.domain}>
+    //               {university.domains?.[0] || 'Alan adı yok'}
+    //             </Text>
+
+    //             {university['state-province'] ? (
+    //               <Text style={styles.location}>
+    //                 Bölge: {university['state-province']}
+    //               </Text>
+    //             ) : null}
+    //           </View>
+    //         ))}
+    //       </ScrollView>
+    //     </View>
+    //   </SafeAreaView>
+    // </SafeAreaProvider>
   );
 }
 
@@ -235,7 +240,7 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
 
-  city: {
+  location: {
     color: '#64748B',
     fontSize: 13,
     marginTop: 4,
