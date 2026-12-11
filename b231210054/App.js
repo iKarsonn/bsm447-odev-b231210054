@@ -17,57 +17,6 @@ import {
 
 import UniversityDetailScreen from './screens/UniversityDetailScreen';
 
-// const universities = [
-//   {
-//     id: '1',
-//     name: 'Baku State University',
-//     domain: 'bsu.edu.az',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '2',
-//     name: 'ADA University',
-//     domain: 'ada.edu.az',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '3',
-//     name: 'Azerbaijan Technical University',
-//     domain: 'aztu.edu.az',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '4',
-//     name: 'Khazar University',
-//     domain: 'khazar.org',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '5',
-//     name: 'Azerbaijan Medical University',
-//     domain: 'amu.edu.az',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '6',
-//     name: 'Azerbaijan Medical University',
-//     domain: 'amu.edu.az',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '7',
-//     name: 'Azerbaijan Medical University',
-//     domain: 'amu.edu.az',
-//     city: 'Bakü',
-//   },
-//   {
-//     id: '8',
-//     name: 'Azerbaijan Medical University',
-//     domain: 'amu.edu.az',
-//     city: 'Bakü',
-//   },
-// ];
-
 const UNIVERSITIES_URL = //API adresi
   'https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json';
 
