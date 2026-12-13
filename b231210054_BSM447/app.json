@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Azerbaycan Universite Rehberi",
+    "slug": "Rehber",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/azerbaijan_university_icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.ikarsonn.Rehber"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-status-bar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "fcb66a4f-e371-49d4-8043-3180501121c2"
+      }
+    }
+  }
+}
