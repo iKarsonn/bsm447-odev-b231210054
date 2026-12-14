@@ -12,16 +12,19 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+//Universite verilerinin cekilecegi API adresi
 const UNIVERSITIES_URL =
   'https://raw.githubusercontent.com/Hipo/university-domains-list/master/world_universities_and_domains.json';
 
 export default function UniversityListScreen({ navigation }) {
+  //Liste, yuklenme, yenileme, hata ve arama durumlari
   const [universities, setUniversities] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [searchText, setSearchText] = useState('');
 
+  //API uzerinden Azerbaycan universitelerini ceken fonksiyon
   const loadUniversities = useCallback(async (isPullToRefresh = false) => {
     if (isPullToRefresh) {
       setIsRefreshing(true);
@@ -51,6 +54,7 @@ export default function UniversityListScreen({ navigation }) {
     loadUniversities();
   }, [loadUniversities]);
 
+  //Arama metnine gore universiteleri filtreler
   const filteredUniversities = universities.filter((university) =>
     university.name
       .toLocaleLowerCase('tr-TR')

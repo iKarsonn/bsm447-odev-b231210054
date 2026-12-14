@@ -4,11 +4,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+//Kalici veri icin kullanilan depo anahtari
 const STORAGE_KEY = 'tercih_listem';
 
 export default function SavedScreen({ navigation }) {
   const [savedList, setSavedList] = useState([]);
 
+  //Sekmeye her gecildiginde guncel tercih listesini yukler
   useFocusEffect(
     useCallback(() => {
       const loadSaved = async () => {

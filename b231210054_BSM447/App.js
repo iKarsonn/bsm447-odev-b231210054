@@ -8,9 +8,11 @@ import UniversityListScreen from './screens/UniversityListScreen';
 import SavedScreen from './screens/SavedScreen';
 import UniversityDetailScreen from './screens/UniversityDetailScreen';
 
+//Alt sekme ve yigin navigasyon nesneleri
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
+//Alt sekmeleri iceren ana bilesen
 function MainTabs() {
   return (
     <Tab.Navigator
@@ -35,6 +37,7 @@ function MainTabs() {
   );
 }
 
+//Uygulamanin ana giris noktasi
 export default function App() {
   return (
     <SafeAreaProvider>

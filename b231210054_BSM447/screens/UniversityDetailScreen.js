@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+//Kalici veri icin kullanilan depo anahtari
 const STORAGE_KEY = 'tercih_listem';
 
 export default function UniversityDetailScreen({ route }) {
@@ -19,6 +20,7 @@ export default function UniversityDetailScreen({ route }) {
   const website = university.web_pages?.[0];
   const domainsText = university.domains?.join(', ') || 'Alan adı yok';
 
+  //Sayfa acildiginda universitenin kayitli olup olmadigini kontrol eder
   useEffect(() => {
     const checkSaved = async () => {
       try {
@@ -32,6 +34,7 @@ export default function UniversityDetailScreen({ route }) {
     checkSaved();
   }, [university.name]);
 
+  //Universiteyi tercih listesine ekler veya listeden cikarir
   const toggleSave = async () => {
     try {
       const json = await AsyncStorage.getItem(STORAGE_KEY);
