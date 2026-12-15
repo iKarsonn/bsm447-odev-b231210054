@@ -1,87 +1,64 @@
-# bsm447-odev-b231210054
 # Azerbaycan Üniversite Rehberi
 
-BSM447 Mobil Uygulama Geliştirme dönem ödevi için React Native ve Expo ile geliştirilen mobil üniversite rehberi uygulaması.
+BSM447 Mobil Uygulama Geliştirme dönem ödevi için React Native ve Expo ile geliştirilen 3 ekranlı mobil üniversite rehberi uygulaması.
 
-## Öğrenci ve ödev bilgileri
+## Öğrenci ve Ödev Bilgileri
 
 | Alan | Değer |
-| --- | --- |
-| Öğrenci no | B231210054 |
-| Konu | K04 - Üniversite Rehberi |
-| Varyant | d - Azerbaycan üniversiteleri |
-| Ek kural | Aşağı çekince yenileme |
-| Kalıcı veri yöntemi | Planlanıyor: AsyncStorage |
+| :--- | :--- |
+| **Öğrenci No** | `B231210054` |
+| **Konu** | K04 - Üniversite Rehberi |
+| **Varyant** | d - Azerbaycan üniversiteleri (`alpha_two_code === "AZ"`) |
+| **Ek Kural** | 1 - Aşağı çekince yenileme (`RefreshControl`) |
+| **Kalıcı Veri Yöntemi** | `AsyncStorage` (`@react-native-async-storage/async-storage`) |
 
-## Projenin amacı
+## Projenin Amacı
+Uygulama, [Hipo university-domains-list](https://github.com/Hipo/university-domains-list) JSON kaynağından Azerbaycan'daki üniversiteleri (`alpha_two_code === "AZ"`) çalışma anında çeker; üniversite adına göre arama yapmayı, detayları inceleyip resmi web sitesine gitmeyi ve kullanıcı tercihlerini kalıcı olarak saklamayı sağlar.
 
-Uygulama, Azerbaycan'daki üniversiteleri listelemeyi, üniversite adına göre aramayı, üniversite ayrıntılarını göstermeyi ve kullanıcı tercihlerini kalıcı olarak saklamayı amaçlar.
+## Uygulama Özellikleri
+- **Liste Ekranı (`UniversityListScreen.js`):** Canlı API verisini `fetch` + `useEffect` ile çeker, `FlatList` (`keyExtractor` ile) üzerinden listeler. Üstteki arama kutusu büyük/küçük harfe duyarsız filtreleme yapar. `RefreshControl` ile aşağı çekince yenileme, yüklenme (`ActivityIndicator`) ve hata/tekrar dene ekranı bulunur.
+- **Navigasyon (`App.js`):** `Bottom Tab Navigator` ile **Liste** ve **Tercih Listem** sekmeleri; `Stack Navigator` ile bunların üstünde açılan **Detay** ekranı.
+- **Detay Ekranı (`UniversityDetailScreen.js`):** Seçilen kaydı `route.params` ile alır; ülke, bölge, alan adları ve web sitesini gösterir. **"Web sitesini aç"** (`Linking.openURL`) ve **"Tercih listeme ekle / çıkar"** düğmelerini içerir.
+- **Tercih Listem (`SavedScreen.js`):** Kaydedilen üniversiteleri `AsyncStorage` ile uygulama kapatılıp açıldığında da korur ve **sıra numarasıyla (`1.`, `2.`, ...)** listeler.
 
-Nihai sürümde veri, [Hipo university-domains-list](https://github.com/Hipo/university-domains-list) kaynağından uygulama çalışırken çekilecektir. Yalnızca `alpha_two_code === "AZ"` olan kayıtlar gösterilecektir.
-
-## Mevcut özellikler
-
-- Liste ekranının kullanıcı arayüzü oluşturuldu.
-- Örnek üniversite kartları kaydırılabilir listede gösteriliyor.
-- Arama kutusu üniversite adına göre büyük/küçük harf duyarsız filtreleme yapıyor.
-- `SafeAreaProvider` ve `SafeAreaView` ile çentik ve durum çubuğuna uyum sağlanıyor.
-
-> Not: Mevcut listede API yerine geliştirme aşamasında kullanılan örnek veriler bulunmaktadır.
-
-## Planlanan özellikler
-
-- Canlı API isteği ile Azerbaycan üniversitelerinin çekilmesi.
-- `FlatList` ile listeleme ve aşağı çekerek yenileme.
-- Bottom Tab Navigator ile Liste ve Tercih listem sekmeleri.
-- Stack Navigator ile üniversite Detay ekranı.
-- Detayda ülke, alan adları, web sayfaları ve "Web sitesini aç" düğmesi.
-- Tercih listesine ekleme/çıkarma.
-- Tercih listesinin AsyncStorage ile uygulama kapatılıp açıldığında korunması.
-- Boş durum, yüklenme durumu ve bağlantı hatası ekranları.
-
-## Kullanılan teknolojiler
-
-- React Native
-- Expo SDK 58
-- JavaScript
-- `react-native-safe-area-context`
+## Kullanılan Teknolojiler
+- React Native & Expo SDK 58 (JavaScript)
+- `@react-navigation/native`, `@react-navigation/bottom-tabs`, `@react-navigation/native-stack`
+- `@react-native-async-storage/async-storage`
+- `@expo/vector-icons`, `react-native-safe-area-context`
 
 ## Kurulum
-
-Projeyi bilgisayarınıza aldıktan sonra bağımlılıkları kurun:
-
 ```bash
 npm install
-```
-
-Geliştirme sunucusunu başlatın:
-
-```bash
 npx expo start
 ```
-
 Ardından QR kodu Expo Go uygulamasıyla okutun veya Android emülatörde çalıştırın.
 
-## Proje yapısı
-
+## Proje Yapısı
 ```text
 Rehber/
-├── App.js          # Uygulamanın mevcut Liste ekranı
-├── app.json        # Expo uygulama ayarları
-├── assets/         # Simge ve görsel dosyaları
-├── package.json    # Bağımlılıklar ve komutlar
-└── README.md       # Proje açıklaması
+├── App.js                             # Bottom Tab + Stack navigasyon yapısı
+├── app.json                           # Expo uygulama adı ve özel ikon ayarları
+├── assets/                            # Uygulama ikonu ve görseller
+├── package.json                       # Bağımlılıklar ve komutlar
+├── README.md                          # Proje açıklaması
+└── screens/
+    ├── UniversityListScreen.js        # API'den veri çekme, arama ve liste
+    ├── UniversityDetailScreen.js      # Üniversite detayı, web sitesi ve kaydetme
+    └── SavedScreen.js                 # Kalıcı Tercih Listem ekranı
 ```
 
-## Teslim öncesi kontrol listesi
+## Bağlantılar
+- **Ekran Kaydı (En fazla 1 dakika):** `[https://drive.google.com/file/d/1YPuOjeODpkqRSLlKVfOLzCJMw3Y89irg/view?usp=drive_link]`
 
-- [ ] Uygulama adı ve ikonu kişiselleştirildi.
-- [ ] Canlı API verisi kullanılıyor.
-- [ ] Liste `FlatList` ile gösteriliyor.
-- [ ] Arama büyük/küçük harf duyarsız çalışıyor.
-- [ ] Liste, Detay ve Tercih listem ekranları tamamlandı.
-- [ ] Aşağı çekince yenileme çalışıyor.
-- [ ] Kaydedilen tercihler AsyncStorage ile saklanıyor.
-- [ ] Üç ekran görüntüsü eklendi.
-- [ ] En fazla bir dakikalık ekran kaydı bağlantısı eklendi.
-- [ ] APK bağlantısı eklendi.
+## Ekran Görüntüleri
+### Liste Ekranı
+<img width="300" height="700" alt="Liste" src="https://github.com/user-attachments/assets/d403844f-b066-4865-961f-7c5ec22ce3bd" />
+
+
+### Detay Ekranı
+<img width="300" height="700" alt="Detay" src="https://github.com/user-attachments/assets/6ca90d27-0977-4b93-8092-719ddb576b51" />
+
+
+### Tercih Listem
+<img width="300" height="700" alt="Tercih" src="https://github.com/user-attachments/assets/3db4183d-db9e-446a-ac93-ba6df64b816c" />
